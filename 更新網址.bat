@@ -4,10 +4,7 @@ chcp 65001 >nul
 cd /d "%~dp0"
 
 echo.
-echo === Innerpage_SaaS 快速更新轉發網址 ===
-echo.
-echo 說明：轉發入口在 redirects\^<app^>\
-echo       APP\ 本機實體檔不進 git、也不會被這支工具推送。
+echo === Innerpage_SaaS 更新轉發網址 ===
 echo.
 
 if not exist "scripts\update-redirect-url.ps1" (
@@ -97,7 +94,7 @@ if not exist ".git" (
   goto :END_FAIL
 )
 
-echo 準備 commit + push（不會加入 APP\）...
+echo 準備 commit + push...
 git pull --ff-only origin main
 if errorlevel 1 echo [警告] pull 失敗，仍嘗試繼續...
 

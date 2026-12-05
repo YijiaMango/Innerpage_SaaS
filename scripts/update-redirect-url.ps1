@@ -15,13 +15,29 @@ $TargetUrlPattern = "TARGET_URL:\s*`"([^`"]*)`""
 $TargetUrlReplacePattern = "TARGET_URL:\s*`"[^`"]*`""
 
 function Get-RedirectApps {
+  # APP folder: #name = published; others = WIP. Published first.
+  $publishedOrder = @("imaginator", "weather")
   if (-not (Test-Path -LiteralPath $RedirectsRoot)) { return @() }
-  Get-ChildItem -LiteralPath $RedirectsRoot -Directory -Force |
-    Where-Object {
-      (Test-Path -LiteralPath (Join-Path $_.FullName "redirect.config.js"))
-    } |
-    Sort-Object Name |
-    ForEach-Object { $_.Name }
+  $names = @(
+    Get-ChildItem -LiteralPath $RedirectsRoot -Directory -Force |
+      Where-Object {
+        (Test-Path -LiteralPath (Join-Path $_.FullName "redirect.config.js"))
+      } |
+      ForEach-Object { $_.Name }
+  )
+  $published = New-Object System.Collections.Generic.List[string]
+  foreach ($id in $publishedOrder) {
+    if ($names -contains $id) { [void]$published.Add($id) }
+  }
+  $rest = @(
+    $names |
+      Where-Object { $publishedOrder -notcontains $_ } |
+      Sort-Object
+  )
+  $out = New-Object System.Collections.Generic.List[string]
+  foreach ($x in $published) { [void]$out.Add($x) }
+  foreach ($x in $rest) { [void]$out.Add($x) }
+  return ,$out.ToArray()
 }
 
 function Resolve-ConfigPath([string]$appName) {
@@ -29,7 +45,7 @@ function Resolve-ConfigPath([string]$appName) {
 }
 
 if ($List) {
-  Get-RedirectApps | ForEach-Object { Write-Output $_ }
+  foreach ($name in (Get-RedirectApps)) { Write-Output $name }
   exit 0
 }
 
