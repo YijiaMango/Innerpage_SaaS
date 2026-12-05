@@ -1,3 +1,9 @@
-_site/
+# 本機／MEGA 實體 App，不進 GitHub Pages
+/APP/
+
+# build / junk
+/_site/
 .DS_Store
 Thumbs.db
+*.log
+*.tmp
