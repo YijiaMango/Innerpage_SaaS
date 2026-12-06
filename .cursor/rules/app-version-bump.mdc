@@ -1,0 +1,21 @@
+---
+description: 修改任一 APP 程式時必須同步更新版本號
+alwaysApply: true
+---
+
+# App 版本號必須隨程式修改更新
+
+只要對某個應用的**程式／資源**有實質修改（HTML／JS／CSS／資料檔／邏輯），就必須把該應用版本號更新為**當天** `YYMMDD`（例：2026-12-06 → `261206`）。
+
+## 必同步的三處（缺一不可）
+
+1. `catalog.json` 對應 `id` 的 `version`
+2. `redirects/<id>/app.json` 的 `version`
+3. 本機 `APP/` 下該應用的 `app.json` 的 `version`（路徑可能是 `APP/<Name>/` 或 `APP/#<Name>/`）
+
+## 規則細節
+
+- 只改 redirect 文案／URL／cache-bust、或只改 hub／文件：不必 bump 應用版本。
+- 同一天多次修改：版本維持當天 `YYMMDD` 即可，但仍須確認上述三處一致、不是舊日期。
+- hub 顯示靠 `catalog.json`：`version` 非空才會顯示 `v.XXXXXX`，禁止留空字串。
+- 改哪個 app 就只 bump 哪個 app，不要動無關應用的版本。
