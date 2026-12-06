@@ -117,10 +117,10 @@ goto :END_OK
 
 :END_FAIL
 echo.
-pause
+timeout /t 3 /nobreak >nul
 exit /b 1
 
 :END_OK
 echo.
-pause
+timeout /t 1 /nobreak >nul
 exit /b 0

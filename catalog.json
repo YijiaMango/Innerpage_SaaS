@@ -2,6 +2,6 @@
   {"id":"imaginator","title":"Imaginator","description":"通用影像生成","version":"261206","path":"redirects/imaginator/"},
   {"id":"weather","title":"Weather","description":"天氣工具","version":"261205","path":"redirects/weather/"},
   {"id":"paperstage","title":"PaperStage","description":"深度分層紙雕","version":"261206","path":"redirects/paperstage/"},
-  {"id":"3dmaterial","title":"3DMaterial","description":"3D 素模寫實材質模擬","version":"261206","path":"redirects/3dmaterial/"},
+  {"id":"3dmaterial","title":"3DMaterial","description":"3D 寫實材質模擬","version":"261206","path":"redirects/3dmaterial/"},
   {"id":"chatroom","title":"Chatroom","description":"多角色 AI 討論沙盒","version":"261111","path":"redirects/chatroom/"}
 ]
