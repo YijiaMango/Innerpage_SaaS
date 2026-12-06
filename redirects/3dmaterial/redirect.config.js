@@ -1,5 +1,5 @@
 window.INNERPAGE_REDIRECT = {
-  TARGET_URL: "https://REPLACE_WITH_YOUR_HOSTED_URL",
+  TARGET_URL: "https://share.gemini.google/3lSHslAhloXN",
   PRESERVE_QUERY_AND_HASH: true,
   DELAY_MS: 400
 };
