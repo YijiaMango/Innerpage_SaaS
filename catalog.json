@@ -1,8 +1,51 @@
 [
-  {"id":"bananacam","title":"BananaCam","description":"即時拍攝風格轉繪","version":"261207","path":"redirects/bananacam/","category":"影像"},
-  {"id":"imaginator","title":"Imaginator","description":"通用影像生成","version":"261207","path":"redirects/imaginator/","category":"影像"},
-  {"id":"paperstage","title":"PaperStage","description":"深度分層紙雕","version":"261207","path":"redirects/paperstage/","category":"造形"},
-  {"id":"3dmaterial","title":"3DMaterial","description":"3D 寫實材質模擬","version":"261207","path":"redirects/3dmaterial/","category":"造形"},
-  {"id":"weather","title":"Weather","description":"天氣工具","version":"261205","path":"redirects/weather/","category":"工具"},
-  {"id":"chatroom","title":"Chatroom","description":"多角色 AI 討論沙盒","version":"261111","path":"redirects/chatroom/","category":"LLM沙盒","badge":"開發中"}
+  {
+    "id": "bananacam",
+    "title": "BananaCam",
+    "description": "即時拍攝風格轉繪",
+    "version": "261207",
+    "path": "redirects/bananacam/",
+    "category": "影像"
+  },
+  {
+    "id": "imaginator",
+    "title": "Imaginator",
+    "description": "通用影像生成",
+    "version": "261207",
+    "path": "redirects/imaginator/",
+    "category": "影像"
+  },
+  {
+    "id": "paperstage",
+    "title": "PaperStage",
+    "description": "紙雕生成器",
+    "version": "261207",
+    "path": "redirects/paperstage/",
+    "category": "造形"
+  },
+  {
+    "id": "3dmaterial",
+    "title": "3DMaterial",
+    "description": "3D 寫實材質模擬",
+    "version": "261207",
+    "path": "redirects/3dmaterial/",
+    "category": "造形"
+  },
+  {
+    "id": "weather",
+    "title": "Weather",
+    "description": "天氣工具",
+    "version": "261205",
+    "path": "redirects/weather/",
+    "category": "工具"
+  },
+  {
+    "id": "chatroom",
+    "title": "Chatroom",
+    "description": "多角色 AI 討論沙盒",
+    "version": "261111",
+    "path": "redirects/chatroom/",
+    "category": "LLM沙盒",
+    "badge": "開發中"
+  }
 ]
