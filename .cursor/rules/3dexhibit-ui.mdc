@@ -1,0 +1,25 @@
+---
+description: 3DExhibit GLB 展廳 UI／庫規格
+globs: "**/3DExhibit*"
+alwaysApply: false
+---
+
+# 3DExhibit
+
+GLB 模型展廳。獨立模型庫：`https://github.com/YijiaMango/3DExhibit`（Pages：`https://yijiamango.github.io/3DExhibit/`）。
+
+## 體驗
+
+- 相機環繞同 Homepage：MediaPipe 人臉驅動球面軌道 + lerp（非 WASD／OrbitControls）
+- 數字鍵／底列 **1–9** 切換 `manifest.json` 槽位
+- 「開啟體驗」授權 webcam 後才追蹤
+
+## 庫結構
+
+- `manifest.json`：`slots["1"…"9"] = { file, name }`；`file` 空＝未上傳
+- 模型放 `GLB/*.glb`；IBL `assets/courtyard_1k.hdr`
+- 本機 `APP/3DExhibit/` 優先讀相對 `manifest`；否則 jsDelivr `@main`
+
+## Hub
+
+- id `3dexhibit`；category `造形`；redirect → Pages
