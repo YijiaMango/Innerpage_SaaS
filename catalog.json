@@ -42,10 +42,10 @@
   {
     "id": "chatroom",
     "title": "Chatroom",
-    "description": "多角色 AI 討論沙盒",
+    "description": "LLM沙盒",
     "version": "261111",
     "path": "redirects/chatroom/",
-    "category": "LLM沙盒",
+    "category": "沙盒",
     "badge": "開發中"
   }
 ]
