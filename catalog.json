@@ -32,6 +32,14 @@
     "category": "造形"
   },
   {
+    "id": "3dexhibit",
+    "title": "3DExhibit",
+    "description": "GLB 模型展廳",
+    "version": "261208",
+    "path": "redirects/3dexhibit/",
+    "category": "造形"
+  },
+  {
     "id": "weather",
     "title": "Weather",
     "description": "天氣工具",
