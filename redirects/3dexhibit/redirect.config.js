@@ -1,5 +1,5 @@
 window.INNERPAGE_REDIRECT = {
-  TARGET_URL: "https://yijiamango.github.io/3DExhibit/?v=261208i",
+  TARGET_URL: "https://yijiamango.github.io/3DExhibit/?v=261208j",
   PRESERVE_QUERY_AND_HASH: true,
   DELAY_MS: 400
 };
