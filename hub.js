@@ -12,9 +12,27 @@
     }
     status.remove();
     const frag = document.createDocumentFragment();
-    apps
-      .slice()
-      .forEach((app) => {
+    const groups = [];
+    const seen = new Map();
+    apps.forEach((app) => {
+      const cat = String(app.category || "其他").trim() || "其他";
+      if (!seen.has(cat)) {
+        seen.set(cat, []);
+        groups.push(cat);
+      }
+      seen.get(cat).push(app);
+    });
+
+    groups.forEach((cat) => {
+      const section = document.createElement("section");
+      section.className = "cat";
+      const h = document.createElement("h2");
+      h.className = "cat-label";
+      h.textContent = cat;
+      section.appendChild(h);
+      const list = document.createElement("div");
+      list.className = "cat-list";
+      seen.get(cat).forEach((app) => {
         const a = document.createElement("a");
         a.className = "app" + (app.badge ? " has-badge" : "");
         a.href = "./" + (app.path || (app.id + "/"));
@@ -27,8 +45,11 @@
           '<div class="meta" data-ver="' + escapeHtml(app.version || "") + '">' +
             escapeHtml(app.version ? "v." + app.version : "入口") +
           "</div>";
-        frag.appendChild(a);
+        list.appendChild(a);
       });
+      section.appendChild(list);
+      frag.appendChild(section);
+    });
     grid.appendChild(frag);
   } catch (e) {
     status.textContent = "無法載入應用目錄。";

@@ -112,12 +112,21 @@ if (Test-Path -LiteralPath $redirectsRoot) {
   }
 }
 
-# Prefer hub order from existing catalog if present
+# Prefer hub order from existing catalog if present; keep category/badge extras
 $catalogPath = Join-Path $root "catalog.json"
 $catalogOrder = @()
+$catalogExtras = @{}
 if (Test-Path -LiteralPath $catalogPath) {
   $oldCat = @(Read-JsonFile $catalogPath)
   $catalogOrder = @($oldCat | ForEach-Object { [string]$_.id })
+  foreach ($o in $oldCat) {
+    $oid = [string]$o.id
+    if (-not $oid) { continue }
+    $ex = @{}
+    if ($o.PSObject.Properties.Name -contains 'category' -and $o.category) { $ex.category = [string]$o.category }
+    if ($o.PSObject.Properties.Name -contains 'badge' -and $o.badge) { $ex.badge = [string]$o.badge }
+    if ($ex.Count -gt 0) { $catalogExtras[$oid] = $ex }
+  }
 }
 $finalOrder = New-Object System.Collections.Generic.List[string]
 foreach ($id in $catalogOrder) {
@@ -142,13 +151,23 @@ foreach ($id in $finalOrder) {
     version     = $m.version
     path        = "redirects/$id/"
   }
+  if ($catalogExtras.ContainsKey($id)) {
+    if ($catalogExtras[$id].ContainsKey('category')) { $want.category = $catalogExtras[$id].category }
+    if ($catalogExtras[$id].ContainsKey('badge')) { $want.badge = $catalogExtras[$id].badge }
+  } else {
+    $cur0 = Read-JsonFile $redir
+    if ($cur0.PSObject.Properties.Name -contains 'category' -and $cur0.category) { $want.category = [string]$cur0.category }
+    if ($cur0.PSObject.Properties.Name -contains 'badge' -and $cur0.badge) { $want.badge = [string]$cur0.badge }
+  }
   $cur = Read-JsonFile $redir
   $same = (
     [string]$cur.id -eq $want.id -and
     [string]$cur.title -eq $want.title -and
     [string]$cur.description -eq $want.description -and
     [string]$cur.version -eq $want.version -and
-    [string]$cur.path -eq $want.path
+    [string]$cur.path -eq $want.path -and
+    [string]$cur.category -eq [string]$want.category -and
+    [string]$cur.badge -eq [string]$want.badge
   )
   if (-not $same) {
     $dirty = $true
@@ -170,13 +189,18 @@ foreach ($id in $finalOrder) {
 $catalogItems = @()
 foreach ($id in $finalOrder) {
   $m = $byId[$id]
-  $catalogItems += [pscustomobject][ordered]@{
+  $row = [ordered]@{
     id          = $m.id
     title       = $m.title
     description = $m.description
     version     = $m.version
     path        = "redirects/$id/"
   }
+  if ($catalogExtras.ContainsKey($id)) {
+    if ($catalogExtras[$id].ContainsKey('category')) { $row.category = $catalogExtras[$id].category }
+    if ($catalogExtras[$id].ContainsKey('badge')) { $row.badge = $catalogExtras[$id].badge }
+  }
+  $catalogItems += [pscustomobject]$row
 }
 
 $catalogChanged = $true
@@ -191,7 +215,9 @@ if (Test-Path -LiteralPath $catalogPath) {
           [string]$old[$i].title -ne $catalogItems[$i].title -or
           [string]$old[$i].description -ne $catalogItems[$i].description -or
           [string]$old[$i].version -ne $catalogItems[$i].version -or
-          [string]$old[$i].path -ne $catalogItems[$i].path
+          [string]$old[$i].path -ne $catalogItems[$i].path -or
+          [string]$old[$i].category -ne [string]$catalogItems[$i].category -or
+          [string]$old[$i].badge -ne [string]$catalogItems[$i].badge
         ) { $catalogChanged = $true; break }
       }
     }
