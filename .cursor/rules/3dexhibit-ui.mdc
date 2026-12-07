@@ -6,7 +6,8 @@ alwaysApply: false
 
 # 3DExhibit
 
-GLB 模型展廳。獨立模型庫：`https://github.com/YijiaMango/3DExhibit`（Pages：`https://yijiamango.github.io/3DExhibit/`）。
+GLB 模型展廳。**本機只放** `APP/3DExhibit/`（禁止放到 `WebPage/3DExhibit` 外層）。
+獨立遠端：`https://github.com/YijiaMango/3DExhibit`（Pages：`https://yijiamango.github.io/3DExhibit/`）；在 `APP/3DExhibit` 內 push。
 
 ## 體驗
 
