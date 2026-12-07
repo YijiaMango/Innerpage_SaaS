@@ -47,11 +47,11 @@ html, body {
 .cat {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 .cat-label {
   margin: 0;
-  padding: 0 0.15rem;
+  padding: 0 0.1rem;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -59,20 +59,23 @@ html, body {
   text-align: left;
 }
 .cat-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.4rem;
 }
 a.app {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 4.4rem;
   width: 100%;
   text-decoration: none;
   color: inherit;
   text-align: center;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 0.65rem 0.9rem 0.7rem;
+  border-radius: 10px;
+  padding: 0.45rem 0.5rem 0.5rem;
   transition: border-color 0.15s ease, transform 0.15s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -86,23 +89,24 @@ a.app:active {
   }
 }
 a.app .title {
-  margin: 0 0 0.12rem;
-  font-size: 0.95rem;
+  margin: 0 0 0.1rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
   flex-wrap: wrap;
+  line-height: 1.2;
 }
 a.app .badge {
   display: inline-block;
-  font-size: 0.58rem;
+  font-size: 0.5rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   line-height: 1;
-  padding: 0.22rem 0.38rem;
+  padding: 0.18rem 0.3rem;
   border-radius: 999px;
   border: 1px solid rgba(208, 168, 74, 0.55);
   background: rgba(208, 168, 74, 0.14);
@@ -112,17 +116,21 @@ a.app .badge {
 a.app .desc {
   margin: 0;
   color: var(--fg);
-  font-size: 0.8rem;
-  line-height: 1.3;
+  font-size: 0.68rem;
+  line-height: 1.25;
 }
 a.app .meta {
-  margin-top: 0.35rem;
-  font-size: 0.68rem;
+  margin-top: 0.22rem;
+  font-size: 0.58rem;
   color: var(--muted);
   font-family: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: lowercase;
+}
+/* 分類內只剩一顆時仍佔半欄，不撐滿整列 */
+.cat-list > .app:only-child {
+  max-width: calc(50% - 0.2rem);
 }
 .empty, .err {
   width: 100%;
