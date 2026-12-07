@@ -26,10 +26,6 @@
     groups.forEach((cat) => {
       const section = document.createElement("section");
       section.className = "cat";
-      const h = document.createElement("h2");
-      h.className = "cat-label";
-      h.textContent = cat;
-      section.appendChild(h);
       const list = document.createElement("div");
       list.className = "cat-list";
       seen.get(cat).forEach((app) => {
