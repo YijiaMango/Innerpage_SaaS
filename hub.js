@@ -16,10 +16,13 @@
       .slice()
       .forEach((app) => {
         const a = document.createElement("a");
-        a.className = "app";
+        a.className = "app" + (app.badge ? " has-badge" : "");
         a.href = "./" + (app.path || (app.id + "/"));
+        const badge = app.badge
+          ? '<span class="badge">' + escapeHtml(app.badge) + "</span>"
+          : "";
         a.innerHTML =
-          '<div class="title">' + escapeHtml(app.title || app.id || "untitled") + "</div>" +
+          '<div class="title">' + escapeHtml(app.title || app.id || "untitled") + badge + "</div>" +
           '<p class="desc">' + escapeHtml(app.description || "穩定入口跳板") + "</p>" +
           '<div class="meta" data-ver="' + escapeHtml(app.version || "") + '">' +
             escapeHtml(app.version ? "v." + app.version : "入口") +
