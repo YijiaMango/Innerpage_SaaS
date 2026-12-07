@@ -19,3 +19,14 @@ alwaysApply: true
 - 同一天多次修改：版本維持當天 `YYMMDD` 即可，但仍須確認上述三處一致、不是舊日期。
 - hub 顯示靠 `catalog.json`：`version` 非空才會顯示 `v.XXXXXX`，禁止留空字串。
 - 改哪個 app 就只 bump 哪個 app，不要動無關應用的版本。
+- HTML 內瀏海／頁尾版本字串（`v.YYMMDD`）也必須與三處一致。
+
+## 自動同步（必跑）
+
+改完版本後執行根目錄 `更新網址.bat`（或 `更新網址.bat sync`）：
+
+1. `scripts/sync-app-meta.ps1` 以 `APP/*/app.json` 為準，自動寫回 `catalog.json`、`redirects/<id>/app.json`、該 app HTML 的 `v.******`
+2. 可選更新轉發網址
+3. 有變更則 commit／push
+
+禁止手動只改 catalog 卻漏 APP／redirect／HTML。

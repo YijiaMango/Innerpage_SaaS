@@ -4,17 +4,34 @@ chcp 65001 >nul
 cd /d "%~dp0"
 
 echo.
-echo === Innerpage_SaaS 更新轉發網址 ===
+echo === Innerpage_SaaS：同步版本 + 更新轉發網址 ===
 echo.
 
 if not exist "scripts\update-redirect-url.ps1" (
   echo [錯誤] 找不到 scripts\update-redirect-url.ps1
   goto :END_FAIL
 )
+if not exist "scripts\sync-app-meta.ps1" (
+  echo [錯誤] 找不到 scripts\sync-app-meta.ps1
+  goto :END_FAIL
+)
 if not exist "redirects\" (
   echo [錯誤] 找不到 redirects\ 資料夾
   goto :END_FAIL
 )
+
+REM ---- 一律先同步：APP/app.json → catalog + redirects/app.json + HTML v.YYMMDD ----
+echo [1/2] 同步版本／catalog／HTML...
+set "SYNC_LINE="
+for /f "usebackq delims=" %%R in (`powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\sync-app-meta.ps1"`) do (
+  if not defined SYNC_LINE set "SYNC_LINE=%%R"
+  echo   %%R
+)
+if errorlevel 1 (
+  echo [錯誤] 同步失敗
+  goto :END_FAIL
+)
+echo.
 
 set "APP_COUNT=0"
 for /f "usebackq delims=" %%A in (`powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\update-redirect-url.ps1" -List`) do (
@@ -29,15 +46,27 @@ if "!APP_COUNT!"=="0" (
 
 set "APP=%~1"
 set "NEWURL=%~2"
+set "MODE=%~1"
+
+REM 只同步：更新網址.bat sync
+if /i "!MODE!"=="sync" (
+  echo 僅同步，不改轉發網址。
+  goto :COMMIT_SYNC
+)
+if /i "!MODE!"=="--sync" (
+  echo 僅同步，不改轉發網址。
+  goto :COMMIT_SYNC
+)
 
 if "!APP!"=="" (
+  echo [2/2] 更新轉發網址（可直接 Enter 跳過）
   echo 可選應用：
   for /l %%I in (1,1,!APP_COUNT!) do echo   %%I^) !APP_%%I!
   echo.
-  set /p "CHOICE=選編號或輸入資料夾名: "
-  if "!CHOICE!"=="" goto :END_OK
+  set /p "CHOICE=選編號／資料夾名（空白=只同步）: "
+  if "!CHOICE!"=="" goto :COMMIT_SYNC
   for /f "tokens=* delims= " %%C in ("!CHOICE!") do set "CHOICE=%%C"
-  if "!CHOICE!"=="" goto :END_OK
+  if "!CHOICE!"=="" goto :COMMIT_SYNC
   set "APP="
   for /l %%I in (1,1,!APP_COUNT!) do (
     if /i "!CHOICE!"=="%%I" set "APP=!APP_%%I!"
@@ -70,8 +99,8 @@ echo 應用：redirects\!APP!
 echo 目前：!OLDURL!
 echo.
 
-if "!NEWURL!"=="" set /p "NEWURL=新網址 (https://...): "
-if "!NEWURL!"=="" goto :END_OK
+if "!NEWURL!"=="" set /p "NEWURL=新網址 (https://...，空白=跳過): "
+if "!NEWURL!"=="" goto :COMMIT_SYNC
 
 set "RESULT="
 for /f "usebackq delims=" %%R in (`powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\update-redirect-url.ps1" -App "!APP!" -Url "!NEWURL!"`) do set "RESULT=%%R"
@@ -81,38 +110,44 @@ if errorlevel 1 (
 )
 
 if /i "!RESULT:~0,9!"=="UNCHANGED" (
-  echo 網址沒變，不推送。
-  goto :END_OK
+  echo 網址沒變。
+  goto :COMMIT_SYNC
 )
 
 echo !RESULT!
 echo.
 
+:COMMIT_SYNC
 if not exist ".git" (
-  echo [錯誤] 這裡不是 git repo。網址已寫入本機，但無法 push。
-  echo 請先在此資料夾接上 origin 後再跑，或手動 push。
-  goto :END_FAIL
+  echo [提示] 非 git repo：本機已同步／寫入，略過 commit／push。
+  goto :END_OK
 )
 
-echo 準備 commit + push...
+echo 準備 commit + push（含 catalog／app.json／HTML 版本）...
 git pull --ff-only origin main
 if errorlevel 1 echo [警告] pull 失敗，仍嘗試繼續...
 
-git add "redirects\!APP!\redirect.config.js"
-git -c user.name="YijiaMango" -c user.email="yijiacccsss@gmail.com" commit -m "Update redirects/!APP! URL."
+git add "catalog.json" "APP" "redirects" "hub.css" "hub.js" "index.html" "scripts" 2>nul
+git add -u "catalog.json" "APP" "redirects" 2>nul
+
+git diff --cached --quiet
 if errorlevel 1 (
-  echo [錯誤] commit 失敗
-  goto :END_FAIL
+  git -c user.name="YijiaMango" -c user.email="yijiacccsss@gmail.com" commit -m "Sync app versions / redirect URLs."
+  if errorlevel 1 (
+    echo [錯誤] commit 失敗
+    goto :END_FAIL
+  )
+  git push origin main
+  if errorlevel 1 (
+    echo [錯誤] push 失敗
+    goto :END_FAIL
+  )
+  echo.
+  echo 完成。Pages：https://yijiamango.github.io/Innerpage_SaaS/
+) else (
+  echo 沒有需要提交的變更。
 )
 
-git push origin main
-if errorlevel 1 (
-  echo [錯誤] push 失敗
-  goto :END_FAIL
-)
-
-echo.
-echo 完成。Pages：https://yijiamango.github.io/Innerpage_SaaS/redirects/!APP!/
 goto :END_OK
 
 :END_FAIL

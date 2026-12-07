@@ -82,6 +82,10 @@ a.app .meta {
   margin-top: 0.75rem;
   font-size: 0.75rem;
   color: var(--muted);
+  font-family: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
 }
 .empty, .err {
   width: 100%;

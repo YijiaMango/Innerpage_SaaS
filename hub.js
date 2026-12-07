@@ -21,7 +21,7 @@
         a.innerHTML =
           '<div class="title">' + escapeHtml(app.title || app.id || "untitled") + "</div>" +
           '<p class="desc">' + escapeHtml(app.description || "穩定入口跳板") + "</p>" +
-          '<div class="meta">' +
+          '<div class="meta" data-ver="' + escapeHtml(app.version || "") + '">' +
             escapeHtml(app.version ? "v." + app.version : "入口") +
           "</div>";
         frag.appendChild(a);

@@ -1,0 +1,69 @@
+---
+description: App 頂欄瀏海規格統一（品牌色、按鈕、模型列）
+globs: APP/**/*.html
+alwaysApply: false
+---
+
+# App 瀏海 Header 統一規格
+
+所有應用（含 BananaCam 等新增）頂欄必須同一套「瀏海」邏輯與視覺規格，禁止各寫一套。
+
+## 結構（固定三列，全寬皆如此，勿改回三欄並排）
+
+1. **品牌列**：左 `Yijia` + 產品名；右 `v.YYMMDD`
+2. **主操作列**：置中（生成／下載等）
+3. **規格列**：置中（模型；3DMaterial 可再加解析度／長寬比）
+
+例外：BananaCam 無頂欄生成鈕，瀏海第二列為左 `模型`＋右 `下載`；翻轉／燈在焦距列兩側；再次拍攝＝底部快門，見 `bananacam-ui`。
+
+## 品牌標題
+
+- `Yijia`：`text-white`
+- 產品名：`text-spot`（例：`BananaCam` / `PaperStage` / `3DMaterial` / `Imaginator`；I 大寫）
+- 容器：`font-bold tracking-wider text-base sm:text-xl`（不要用 Syne／font-display 拉標題）
+- 範例：`<span class="text-white">Yijia</span> <span class="text-spot">PaperStage</span>`
+
+## 版本
+
+- **必須** `font-mono text-[10px] tracking-[0.18em] uppercase text-stage-500`
+- 用 IBM Plex Mono（三 app 同一字型棧）；禁止只靠 body 字型繼承
+- 文案：`v.YYMMDD`（跟 catalog／app.json／頁內所有版本字串一致）
+- hub 卡片 `.meta` 也用 IBM Plex Mono；跑 `更新網址.bat` 會自動把 APP `app.json` 同步進 `catalog.json`
+
+## 字型棧（三 app 必須相同）
+
+```
+body: IBM Plex Sans, Noto Sans TC, sans-serif
+mono: IBM Plex Mono, ui-monospace, monospace
+display（內頁區塊標題可選）: Syne, Noto Sans TC
+```
+
+- 瀏海品牌／按鈕用 body；版本號用 `font-mono`
+- 禁止 Imaginator 再用 Plus Jakarta Sans
+
+## 按鈕
+
+- 主鈕（生成）：`min-h-10 px-4 sm:px-5 py-2 rounded-xl bg-spot text-stage-950 text-sm font-bold hover:brightness-110 disabled:opacity-35 disabled:pointer-events-none`
+  - 禁止漸層、禁止閃電 icon、禁止白字主鈕
+- 次鈕：`min-h-10 px-2.5 sm:px-3 py-2 rounded-xl border border-stage-700 text-[11px] sm:text-xs font-semibold hover:border-spot/40 disabled:opacity-35`
+- 窄屏可用 `<span class="sm:hidden">`／`<span class="hidden sm:inline">` 縮短文案
+
+## 模型／select
+
+- label：`text-stage-500` +「模型」
+- select：`max-w-[14rem] bg-stage-950 border border-stage-700 rounded-lg px-2 py-1.5 text-[11px] text-ink truncate`
+- 整列：`flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px]`
+
+## Header 殼
+
+```
+border-b border-stage-700/70 bg-stage-950/85 backdrop-blur-md
++ safe-area：padding-top/left/right = var(--sat/--sal/--sar)
+內層：max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex flex-col gap-2
+```
+
+## 配色 token（與 stage 系統一致）
+
+- `stage-950` `#12100e` … `stage-500` `#8a7a66`
+- `spot` `#d4a14a` · `ink` `#e8dfcf` · `paper` `#efe7d6`
+- 禁止 indigo／purple／slate 藍系當主題色
