@@ -16,7 +16,7 @@ html, body {
   -webkit-text-size-adjust: 100%;
 }
 .wrap {
-  width: min(720px, calc(100% - 2rem));
+  width: min(560px, calc(100% - 2rem));
   margin: 0 auto;
   padding: max(1.25rem, env(safe-area-inset-top)) 0 max(2rem, env(safe-area-inset-bottom));
   display: flex;
@@ -40,8 +40,8 @@ html, body {
 .grid {
   width: 100%;
   display: grid;
-  /* 最多 5 欄；窄螢幕用 min 寬度自動減欄 */
-  grid-template-columns: repeat(auto-fill, minmax(max(5.75rem, calc((100% - 1.6rem) / 5)), 1fr));
+  /* 最多 3 欄；窄螢幕用 min 寬度自動減欄 */
+  grid-template-columns: repeat(auto-fill, minmax(max(6.5rem, calc((100% - 0.8rem) / 3)), 1fr));
   gap: 0.4rem;
 }
 a.app {
@@ -123,7 +123,7 @@ a.app .meta {
 
 @media (min-width: 720px) {
   .wrap {
-    width: min(760px, calc(100% - 2.5rem));
+    width: min(600px, calc(100% - 2.5rem));
     padding-top: 2rem;
   }
   .logo {
