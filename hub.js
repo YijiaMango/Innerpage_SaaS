@@ -12,39 +12,21 @@
     }
     status.remove();
     const frag = document.createDocumentFragment();
-    const groups = [];
-    const seen = new Map();
+    // 依 catalog 順序（含 category 分組），單一兩欄網格始終填滿
     apps.forEach((app) => {
-      const cat = String(app.category || "其他").trim() || "其他";
-      if (!seen.has(cat)) {
-        seen.set(cat, []);
-        groups.push(cat);
-      }
-      seen.get(cat).push(app);
-    });
-
-    groups.forEach((cat) => {
-      const section = document.createElement("section");
-      section.className = "cat";
-      const list = document.createElement("div");
-      list.className = "cat-list";
-      seen.get(cat).forEach((app) => {
-        const a = document.createElement("a");
-        a.className = "app" + (app.badge ? " has-badge" : "");
-        a.href = "./" + (app.path || (app.id + "/"));
-        const badge = app.badge
-          ? '<span class="badge">' + escapeHtml(app.badge) + "</span>"
-          : "";
-        a.innerHTML =
-          '<div class="title">' + escapeHtml(app.title || app.id || "untitled") + badge + "</div>" +
-          '<p class="desc">' + escapeHtml(app.description || "穩定入口跳板") + "</p>" +
-          '<div class="meta" data-ver="' + escapeHtml(app.version || "") + '">' +
-            escapeHtml(app.version ? "v." + app.version : "入口") +
-          "</div>";
-        list.appendChild(a);
-      });
-      section.appendChild(list);
-      frag.appendChild(section);
+      const a = document.createElement("a");
+      a.className = "app" + (app.badge ? " has-badge" : "");
+      a.href = "./" + (app.path || (app.id + "/"));
+      const badge = app.badge
+        ? '<span class="badge">' + escapeHtml(app.badge) + "</span>"
+        : "";
+      a.innerHTML =
+        '<div class="title">' + escapeHtml(app.title || app.id || "untitled") + badge + "</div>" +
+        '<p class="desc">' + escapeHtml(app.description || "穩定入口跳板") + "</p>" +
+        '<div class="meta" data-ver="' + escapeHtml(app.version || "") + '">' +
+          escapeHtml(app.version ? "v." + app.version : "入口") +
+        "</div>";
+      frag.appendChild(a);
     });
     grid.appendChild(frag);
   } catch (e) {

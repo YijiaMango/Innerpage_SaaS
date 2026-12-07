@@ -39,17 +39,6 @@ html, body {
 }
 .grid {
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.4rem;
-}
-.cat {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-.cat-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.4rem;
@@ -60,6 +49,7 @@ a.app {
   justify-content: center;
   min-height: 4.4rem;
   width: 100%;
+  min-width: 0;
   text-decoration: none;
   color: inherit;
   text-align: center;
@@ -118,10 +108,6 @@ a.app .meta {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.05em;
   text-transform: lowercase;
-}
-/* 分類內只剩一顆時仍佔半欄，不撐滿整列 */
-.cat-list > .app:only-child {
-  max-width: calc(50% - 0.2rem);
 }
 .empty, .err {
   width: 100%;
