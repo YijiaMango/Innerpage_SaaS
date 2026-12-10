@@ -1,0 +1,56 @@
+---
+description: APP 共用頁殼、元件（toast／busy／overlay／loupe／比對滑桿）、z-index 與互動門檻
+globs: APP/**/*.html
+alwaysApply: false
+---
+
+# App 共用元件與互動
+
+瀏海／按鈕／色票見 `app-header-notch`；動效見 `app-motion`。
+
+## 頁殼（每個 app 必備）
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#12100e" />
+```
+
+```css
+:root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px);
+        --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 0px); }
+html { color-scheme: dark; }
+body { font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; -webkit-tap-highlight-color: transparent; }
+```
+
+- 全螢幕工具（相機／3D）：`h-[100dvh] overflow-hidden` + `touch-action: manipulation`
+- 工作台型：`min-h-dvh`；`lg` 以上 `100dvh` 鎖高、側欄內捲
+- 背景可用 `radial-gradient(1200px 600px at 12% -10%, rgba(212,161,74,.12), transparent 55%), linear-gradient(160deg, #12100e, #1a1714 48%, #15120f)`
+
+## z-index 階層
+
+`畫面 0–20` → `HUD 20–30` → `Gate 30` → `header 40` → `toast 80` → `全域拖放 90` → `modal／popover／zoom 100` → `modal 上的 toast 120`
+
+## 語意色（只用在狀態，不當主題色）
+
+- 錯誤 `rose-400/40` 框 + `rose-200/300` 字；成功 `emerald-400/40` + `emerald-200`；提示 `amber-300/90`
+- 禁止 indigo／blue 光暈（例：`rgba(99,102,241,…)`）
+
+## 元件
+
+- **Toast**：底部置中 `bottom: calc(1rem + var(--sab))`、`max-w-[min(92vw,28rem)]`、`rounded-xl border bg-stage-900/95 text-[11px]`、`role="status"`；`toast(text, tone='info'|'good'|'bad')`；可堆疊；3200ms 後淡出（相機類 2200ms）
+- **Busy**：header `busy-badge`（pulse dot + 文案）＋ 結果框內小 spin ＋ 可選 `h-1.5` 進度條；長流程必有「停止」（`border-rose-400/40 text-rose-300`）
+- **滿版放大**：`fixed inset-0 z-[100] bg-stage-950/95 backdrop-blur-sm`，padding 吃四邊 safe-area，點任一處或「關閉」退出，圖 `object-contain`
+- **圓形放大鏡**：`translate(-50%,-50%)` 跟指標；`background-image` 放大原圖；邊框 `paper` + spot 外環
+- **比對滑桿**：`clip-path` 切上層圖；分隔線 2px `spot`，命中區用 `::before` 擴到 20px
+- **透明預覽**：棋盤格 `#1a1714`／`#2c2620`，14–16px
+- **捲軸**：6px，thumb `rgba(212,161,74,.35)`，hover `.7`
+- **輸入**：`input`／`textarea` 底色寫死 `#12100e` 防切換時閃白；`number` 隱藏 spinner；手機 `font-size: 16px` 防 iOS 縮放
+- **Chip**：`rounded-full border-stage-700`；選中 `border-spot bg-spot/15~20 text-paper`；有快取／歷史用右上 spot 小點
+
+## 互動門檻
+
+- 長按 `420ms`；點擊 vs 拖曳門檻 `10px`（`Math.hypot`）
+- `Ctrl/⌘+Enter` ＝ 生成（寫在 `title`）
+- 圖片輸入一律支援：點選、拖放（`#global-drop-overlay` 虛線 spot 框）、貼上 `paste`
+- 相機／影片：`visibilitychange` 回前景時 `video.play().catch(() => {})`
+- 歷史縮圖列上限 48，超出丟最舊

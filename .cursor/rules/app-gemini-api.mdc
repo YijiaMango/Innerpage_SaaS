@@ -1,0 +1,66 @@
+---
+description: APP 呼叫 Gemini（NanoBanana）的標準寫法：重試、逾時、停止、無圖回退、本機儲存
+globs: APP/**/*.html
+alwaysApply: false
+---
+
+# Gemini 呼叫與儲存
+
+## Key／模型
+
+- `const apiKey = ''; // Gemini Canvas／宿主可注入`，禁止寫死 key
+- 圖像模型 select 固定兩個：`gemini-2.5-flash-image`／`gemini-3.1-flash-image`
+- Endpoint：`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`
+
+## 標準 helper（合併 PaperStage 重試 + FabBrief 逾時）
+
+```js
+async function fetchWithBackoff(url, options, { maxRetries = 4, timeoutMs = 90000 } = {}) {
+  let lastErr = null;
+  for (let i = 0; i <= maxRetries; i++) {
+    if (state.abort) throw Object.assign(new Error('已停止'), { name: 'AbortError' });
+    const ctl = new AbortController();
+    const tm = setTimeout(() => ctl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { ...options, signal: ctl.signal });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok) return json;
+      lastErr = new Error(json?.error?.message || `HTTP ${res.status}`);
+      lastErr.fatal = !(res.status === 429 || res.status >= 500);
+      throw lastErr;
+    } catch (e) {
+      if (state.abort) throw Object.assign(new Error('已停止'), { name: 'AbortError' });
+      lastErr = e;
+      if (e.fatal) throw e;
+      if (i === maxRetries) throw lastErr;
+    } finally {
+      clearTimeout(tm);
+    }
+    await new Promise((r) => setTimeout(r, 1000 * 2 ** i));
+  }
+  throw lastErr || new Error('API 失敗');
+}
+```
+
+- 只重試 `429`／`5xx`／網路錯誤；4xx 直接丟
+- 解析圖：`parts.find((p) => p.inlineData || p.inline_data)`，兩種命名都要吃
+
+## 要圖卻回文字（PaperStage `callNanoBanana` 模式）
+
+外層 3 次：
+
+1. 原 prompt，`responseModalities: ['TEXT', 'IMAGE']`
+2. 補 `IMPORTANT: Output must be an IMAGE.`；若上次是 `SAFETY|PROHIBITED_CONTENT|BLOCK` 改中性技術用語重述
+3. `responseModalities: ['IMAGE']`
+
+每次間隔 `900ms × (attempt+1)`；最後丟 `模型未回傳影像（原因）`。
+
+## JSON 輸出（FabBrief 模式）
+
+驗證失敗時重問一次並附上 `上次輸出未通過驗證：${err}。請修正並只輸出合法 JSON。`
+
+## 儲存
+
+- 圖片／歷史／大物件：IndexedDB（DB 名＝app id，store `kv`）
+- 小設定：`localStorage`，key 前綴 `<appId>.`（例：`fabbrief.settings`）
+- 相同輸入＋風格有快取就不重打 API

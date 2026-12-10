@@ -11,7 +11,7 @@ alwaysApply: true
 
 1. `catalog.json` 對應 `id` 的 `version`
 2. `redirects/<id>/app.json` 的 `version`
-3. 本機 `APP/` 下該應用的 `app.json` 的 `version`（路徑可能是 `APP/<Name>/` 或 `APP/#<Name>/`）
+3. 本機 `APP/<Name>/app.json` 的 `version`（`APP/` 下資料夾名稱禁止使用 `#` 前綴）
 
 ## 規則細節
 
@@ -20,12 +20,13 @@ alwaysApply: true
 - hub 顯示靠 `catalog.json`：`version` 非空才會顯示 `v.XXXXXX`，禁止留空字串。
 - 改哪個 app 就只 bump 哪個 app，不要動無關應用的版本。
 - HTML 內瀏海／頁尾版本字串（`v.YYMMDD`）也必須與三處一致。
+- **檔名＝版本號**：主 HTML 必須是 `APP/<Name>/YYMMDD_<Name>.html`，前綴跟 `version` 相同；bump 時改名（`app.json` 的 `path` 一起改）。`index.html` 等非日期檔名不動。
 
 ## 自動同步（必跑）
 
 改完版本後執行根目錄 `更新網址.bat`（或 `更新網址.bat sync`）：
 
-1. `scripts/sync-app-meta.ps1` 以 `APP/*/app.json` 為準，自動寫回 `catalog.json`、`redirects/<id>/app.json`、該 app HTML 的 `v.******`
+1. `scripts/sync-app-meta.ps1` 以 `APP/*/app.json` 為準，自動寫回 `catalog.json`、`redirects/<id>/app.json`、該 app HTML 的 `v.******`，並把最新的 `YYMMDD_*.html` 改名成目前版本
 2. 可選更新轉發網址
 3. 有變更則 commit／push
 

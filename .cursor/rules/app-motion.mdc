@@ -1,0 +1,47 @@
+---
+description: APP 動效規格（時長、easing、loading／ripple／breathe 動畫），取自 BananaCam／3DExhibit／Imaginator 實作
+globs: APP/**/*.html
+alwaysApply: false
+---
+
+# App 動效規格
+
+## 原則
+
+- 只動 `transform`／`opacity`／`filter`（例外：進度條 `width`）；禁止 `transition: all`
+- 動畫要表達狀態（可按／忙碌／完成），不做純裝飾；閒置動畫只在 `.ready` 才跑，`disabled` 一律 `animation: none`
+- 忙碌指示掛在**觸發它的控制項**上（快門環、結果框、header badge），禁止全螢幕 busy mask 擋操作
+- 新寫的動效一律附 reduced-motion：
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+```
+
+## 時長／easing token
+
+| 用途 | 值 | 來源 |
+|------|----|------|
+| 按壓回饋 | `transform .12s ease` → `scale(.9~.96)` | BananaCam `.shutter > span`、`.play-btn:active` |
+| 出現／收起控制 | `opacity .16s ease, transform .18s ease`，`scale(.82→1)` | `.shutter-slot` |
+| hover 浮現中心鈕 | `.15s ease`，`scale(.94→1)` | Imaginator `#video-seq-center-btn` |
+| 遮罩／toast 淡入淡出 | `opacity .2s ease`；移除前等 280ms | 3DExhibit `#loading`、PaperStage toast |
+| 抽屜 | `transform .25s ease` + 背幕 `opacity .25s` | Chatroom `#agent-sidebar` |
+| 進度條 | `width .25s ease` | PaperStage `#progress-bar` |
+| 對焦／定位收斂 | `opacity .18s, transform .35s ease`，`scale(1.35→1)` | BananaCam `.focus-ring` |
+| 強調 easing | `cubic-bezier(0.22, 0.61, 0.36, 1)` | 3DExhibit `start-ripple` |
+
+## 標準動畫（直接沿用，不要另發明）
+
+- **spin（忙碌環）**：`0.7s linear infinite`；環 `border-spot/18` + `border-top-color: spot`。小型版：`w-5 h-5 rounded-full border-2 border-spot/25 border-t-spot animate-spin`
+- **core-pulse（忙碌核心）**：`1.05s ease-in-out infinite`，`scale(.92↔1)` + `brightness(.95↔1.08)`，搭配 spin 同時跑
+- **ripple（一次性成功／觸發）**：`::before`/`::after` 兩圈，`2s ease-out forwards`，第二圈延遲 `.22s`，`scale(1→2.55)`，色 `paper → spot → 透明`
+- **idle-ripple（等待使用者啟動）**：3 圈 `2.4s cubic-bezier(.22,.61,.36,1) infinite`，各差 `.8s`，`scale(1→1.32)`；未 ready 時 `animation-play-state: paused; opacity: .25`
+- **breathe（主 CTA 待按）**：`2.8s ease-in-out infinite`，`scale(1↔1.04)`
+- **streak（管線運算中）**：3 條 `0.55s ease-in-out infinite`，各差 `.1s`，`translateX(-4px→5px)` + `scaleX(.7→1→.85)`；完成改 `stage-500` 漸層靜止
+- **pulse dot（header 狀態 badge）**：`w-1.5 h-1.5 rounded-full bg-spot animate-pulse`
+
+## 觸覺
+
+- 長按觸發（420ms）時 `navigator.vibrate?.(18)`，包 `try/catch`
