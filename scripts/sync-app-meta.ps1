@@ -1,7 +1,8 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-  以 APP/*/app.json 為準，同步 catalog.json、redirects/<id>/app.json、各 HTML 內 v.YYMMDD。
+  以 APP/*/app.json 為準，同步 catalog.json、redirects/<id>/app.json、各 HTML 內 v.YYMMDD，
+  並把最新的 YYMMDD_*.html 檔名改成目前版本（連同 app.json path）。
   redirects 獨有、無本機 APP 的入口（如 chatroom）保留 redirects/app.json。
 #>
 param(
@@ -70,13 +71,41 @@ function Sync-HtmlVersions([string]$appDir, [string]$version) {
   return $changed
 }
 
+function Sync-HtmlFilename([string]$appJsonPath, [string]$version) {
+  $appDir = Split-Path -Parent $appJsonPath
+  $dated = @(
+    Get-ChildItem -LiteralPath $appDir -Filter "*.html" -File -Force -ErrorAction SilentlyContinue |
+      Where-Object { $_.Name -match '^\d{6}_.+\.html$' } |
+      Sort-Object Name -Descending
+  )
+  if (-not $dated.Count) { return $null }
+  $cur = $dated[0]
+  if ($cur.Name.Substring(0, 6) -eq $version) { return $null }
+  $newName = $version + $cur.Name.Substring(6)
+  if (Test-Path -LiteralPath (Join-Path $appDir $newName)) { return $null }
+  if (-not $CheckOnly) {
+    Rename-Item -LiteralPath $cur.FullName -NewName $newName
+    $raw = Get-Content -LiteralPath $appJsonPath -Raw -Encoding UTF8
+    $next = $raw.Replace($cur.Name, $newName)
+    if ($next -ne $raw) {
+      [System.IO.File]::WriteAllText($appJsonPath, $next, [System.Text.UTF8Encoding]::new($false))
+    }
+  }
+  return "$($cur.Name) -> $newName"
+}
+
 $byId = @{}
 $order = New-Object System.Collections.Generic.List[string]
+$renames = New-Object System.Collections.Generic.List[string]
 
 # 1) Local APP app.json = source of truth
 foreach ($path in (Get-AppJsonFiles)) {
   $meta = Read-JsonFile $path
   if (-not $meta.id) { continue }
+  if ($meta.version) {
+    $rn = Sync-HtmlFilename $path ([string]$meta.version)
+    if ($rn) { [void]$renames.Add("APP/$(Split-Path -Leaf (Split-Path -Parent $path))/$rn") }
+  }
   $id = [string]$meta.id
   $byId[$id] = [ordered]@{
     id          = $id
@@ -138,6 +167,10 @@ foreach ($id in $order) {
 
 $report = New-Object System.Collections.Generic.List[string]
 $dirty = $false
+foreach ($r in $renames) {
+  $dirty = $true
+  [void]$report.Add("rename $r")
+}
 
 # Sync redirects/<id>/app.json from APP
 foreach ($id in $finalOrder) {
