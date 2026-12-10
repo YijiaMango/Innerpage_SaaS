@@ -14,9 +14,11 @@
     const frag = document.createDocumentFragment();
     // 依 catalog 順序（含 category 分組），單一兩欄網格始終填滿
     apps.forEach((app) => {
-      const a = document.createElement("a");
-      a.className = "app" + (app.badge ? " has-badge" : "");
-      a.href = "./" + (app.path || (app.id + "/"));
+      const wip = app.badge === "開發中";
+      const a = document.createElement(wip ? "div" : "a");
+      a.className = "app" + (app.badge ? " has-badge" : "") + (wip ? " wip" : "");
+      if (wip) a.setAttribute("aria-disabled", "true");
+      else a.href = "./" + (app.path || (app.id + "/"));
       const badge = app.badge
         ? '<span class="badge">' + escapeHtml(app.badge) + "</span>"
         : "";

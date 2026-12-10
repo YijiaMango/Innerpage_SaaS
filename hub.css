@@ -44,7 +44,7 @@ html, body {
   grid-template-columns: repeat(auto-fill, minmax(max(6.5rem, calc((100% - 0.8rem) / 3)), 1fr));
   gap: 0.4rem;
 }
-a.app {
+.app {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -61,16 +61,26 @@ a.app {
   transition: border-color 0.15s ease, transform 0.15s ease;
   -webkit-tap-highlight-color: transparent;
 }
-a.app:active {
+.app:active {
   transform: scale(0.98);
 }
 @media (hover: hover) {
-  a.app:hover {
+  .app:hover {
     border-color: var(--accent);
     transform: translateY(-2px);
   }
 }
-a.app .title {
+.app.wip {
+  cursor: not-allowed;
+  opacity: 0.55;
+  user-select: none;
+}
+.app.wip:active,
+.app.wip:hover {
+  transform: none;
+  border-color: var(--line);
+}
+.app .title {
   margin: 0 0 0.1rem;
   font-size: 0.72rem;
   font-weight: 700;
@@ -82,7 +92,7 @@ a.app .title {
   flex-wrap: wrap;
   line-height: 1.15;
 }
-a.app .badge {
+.app .badge {
   display: inline-block;
   font-size: 0.5rem;
   font-weight: 600;
@@ -95,13 +105,13 @@ a.app .badge {
   color: #d0a84a;
   vertical-align: middle;
 }
-a.app .desc {
+.app .desc {
   margin: 0;
   color: var(--fg);
   font-size: 0.6rem;
   line-height: 1.2;
 }
-a.app .meta {
+.app .meta {
   margin-top: 0.18rem;
   font-size: 0.52rem;
   color: var(--muted);
