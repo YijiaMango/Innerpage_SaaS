@@ -11,9 +11,9 @@ alwaysApply: false
 
 ## 體驗
 
-- 相機環繞同 Homepage：MediaPipe 人臉驅動球面軌道 + lerp（非 WASD／OrbitControls）
+- 瀏海頂列右側模式切換（記憶於 localStorage `3dexhibit.mode`）：**旋轉**＝自動轉台＋拖曳／滾輪；**飛行**＝自動環繞運鏡；**追蹤**＝MediaPipe 人臉驅動球面軌道 + lerp（切入才開 webcam，切出即關）。全螢幕沿用當前模式
 - 數字鍵／底列 **1–9** 切換 `manifest.json` 槽位；**0 號位置 = 上傳鈕**（點擊直接開檔，上傳後即顯示並亮起；鍵盤 0 切回已上傳模型；也可拖放，GLB／GLTF／OBJ／FBX／STL／PLY／3MF／DAE，存 IndexedDB `3dexhibit`）
-- 「開啟體驗」授權 webcam 後才追蹤
+- 槽位列最右為全螢幕鈕（F 鍵）；數字鍵切換展品
 
 ## 庫結構
 
