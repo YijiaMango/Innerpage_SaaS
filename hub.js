@@ -16,13 +16,10 @@
     const play = apps.filter((app) => PLAY.includes(app.category));
     grid.appendChild(build(tools));
     if (play.length) {
-      const label = document.createElement("div");
-      label.className = "section-label";
-      label.textContent = "播放";
       const playGrid = document.createElement("div");
-      playGrid.className = "grid";
+      playGrid.className = "grid grid-gap";
       playGrid.appendChild(build(play));
-      grid.after(label, playGrid);
+      grid.after(playGrid);
     }
   } catch (e) {
     status.textContent = "無法載入應用目錄。";
