@@ -11,7 +11,7 @@ alwaysApply: false
 
 ## 體驗
 
-- 瀏海頂列右側模式切換（記憶於 localStorage `3dexhibit.mode`）：**旋轉**＝純手動（拖曳轉、上下傾、滾輪／雙指縮放，不自轉）；**飛行**＝自動環繞運鏡；**追蹤**＝MediaPipe 人臉驅動球面軌道 + lerp（切入才開 webcam，切出即關）。全螢幕沿用當前模式
+- 瀏海頂列右側模式切換（記憶於 localStorage `3dexhibit.mode`）：**旋轉**＝純手動（拖曳轉、上下傾、滾輪／雙指縮放，不自轉）；**飛行**＝手動自由飛行（WASD／方向鍵移動、Space／E 上升、Q 下降、Shift 加速、拖曳轉視角、滾輪／雙指前後），不自動運鏡；**追蹤**＝MediaPipe 人臉驅動球面軌道 + lerp（切入才開 webcam，切出即關）。全螢幕沿用當前模式
 - 數字鍵／底列 **1–9** 切換 `manifest.json` 槽位；**0 號位置 = 上傳鈕**（點擊直接開檔，上傳後即顯示並亮起；鍵盤 0 切回已上傳模型；也可拖放，GLB／GLTF／OBJ／FBX／STL／PLY／3MF／DAE，存 IndexedDB `3dexhibit`）
 - 槽位列最右為全螢幕鈕（F 鍵）；數字鍵切換展品
 
