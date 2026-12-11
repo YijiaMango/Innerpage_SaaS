@@ -3,6 +3,7 @@
   --fg: #e7ecf1;
   --muted: #8b98a5;
   --accent: #3d9a6a;
+  --blue: #4a8fd4;
   --line: #2a3238;
   --card: #1a1f24;
 }
@@ -46,6 +47,14 @@ html, body {
 }
 .grid-gap {
   margin-top: 1.4rem;
+}
+.play .app .title {
+  color: var(--blue);
+}
+@media (hover: hover) {
+  .play .app:hover {
+    border-color: var(--blue);
+  }
 }
 .app {
   display: flex;

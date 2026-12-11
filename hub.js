@@ -17,7 +17,7 @@
     grid.appendChild(build(tools));
     if (play.length) {
       const playGrid = document.createElement("div");
-      playGrid.className = "grid grid-gap";
+      playGrid.className = "grid grid-gap play";
       playGrid.appendChild(build(play));
       grid.after(playGrid);
     }
