@@ -12,8 +12,9 @@
     }
     status.remove();
     const PLAY = ["播放"];
-    const tools = apps.filter((app) => !PLAY.includes(app.category));
-    const play = apps.filter((app) => PLAY.includes(app.category));
+    const wipLast = (list) => [...list.filter((app) => app.badge !== "開發中"), ...list.filter((app) => app.badge === "開發中")];
+    const tools = wipLast(apps.filter((app) => !PLAY.includes(app.category)));
+    const play = wipLast(apps.filter((app) => PLAY.includes(app.category)));
     grid.appendChild(build(tools));
     if (play.length) {
       const playGrid = document.createElement("div");
