@@ -58,26 +58,25 @@ if /i "!MODE!"=="--sync" (
   goto :COMMIT_SYNC
 )
 
-if "!APP!"=="" (
-  echo [2/2] 更新轉發網址（可直接 Enter 跳過）
-  echo 可選應用：
-  for /l %%I in (1,1,!APP_COUNT!) do echo   %%I^) !APP_%%I!
-  echo.
-  set /p "CHOICE=選編號／資料夾名（空白=只同步）: "
-  if "!CHOICE!"=="" goto :COMMIT_SYNC
-  for /f "tokens=* delims= " %%C in ("!CHOICE!") do set "CHOICE=%%C"
-  if "!CHOICE!"=="" goto :COMMIT_SYNC
-  set "APP="
-  for /l %%I in (1,1,!APP_COUNT!) do (
-    if /i "!CHOICE!"=="%%I" set "APP=!APP_%%I!"
-    if /i "!CHOICE!"=="!APP_%%I!" set "APP=!APP_%%I!"
-  )
-  if "!APP!"=="" (
-    echo [錯誤] 無效選擇：!CHOICE!
-    goto :END_FAIL
-  )
-)
+if not "!APP!"=="" goto :HAVE_APP
+echo [2/2] 更新轉發網址，直接 Enter 跳過
+echo 可選應用：
+for /l %%I in (1,1,!APP_COUNT!) do echo   %%I^) !APP_%%I!
+echo.
+set "CHOICE="
+set /p "CHOICE=選編號或資料夾名，空白=只同步: "
+if "!CHOICE!"=="" goto :COMMIT_SYNC
+for /f "tokens=* delims= " %%C in ("!CHOICE!") do set "CHOICE=%%C"
+for /l %%T in (1,1,8) do if "!CHOICE:~-1!"==" " set "CHOICE=!CHOICE:~0,-1!"
+if "!CHOICE!"=="" goto :COMMIT_SYNC
+set "APP="
+for /l %%I in (1,1,!APP_COUNT!) do if /i "!CHOICE!"=="%%I" set "APP=!APP_%%I!"
+for /l %%I in (1,1,!APP_COUNT!) do if /i "!CHOICE!"=="!APP_%%I!" set "APP=!APP_%%I!"
+if not "!APP!"=="" goto :HAVE_APP
+echo [錯誤] 無效選擇：!CHOICE!
+goto :END_FAIL
 
+:HAVE_APP
 if /i "!APP:~0,10!"=="redirects\" set "APP=!APP:~10!"
 if /i "!APP:~0,10!"=="redirects/" set "APP=!APP:~10!"
 
@@ -103,11 +102,12 @@ if "!NEWURL!"=="" set /p "NEWURL=新網址 (https://...，空白=跳過): "
 if "!NEWURL!"=="" goto :COMMIT_SYNC
 
 set "RESULT="
-for /f "usebackq delims=" %%R in (`powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\update-redirect-url.ps1" -App "!APP!" -Url "!NEWURL!"`) do set "RESULT=%%R"
-if errorlevel 1 (
-  echo [錯誤] 寫入失敗
-  goto :END_FAIL
-)
+for /f "usebackq delims=" %%R in (`powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\update-redirect-url.ps1" -App "!APP!" -Url "!NEWURL!" 2^>^&1`) do set "RESULT=%%R"
+if /i "!RESULT:~0,8!"=="UPDATED|" goto :URL_OK
+if /i "!RESULT:~0,10!"=="UNCHANGED|" goto :URL_OK
+echo [錯誤] 寫入失敗：!RESULT!
+goto :END_FAIL
+:URL_OK
 
 if /i "!RESULT:~0,9!"=="UNCHANGED" (
   echo 網址沒變。
