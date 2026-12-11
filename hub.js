@@ -11,9 +11,28 @@
       return;
     }
     status.remove();
+    const PLAY = ["播放"];
+    const tools = apps.filter((app) => !PLAY.includes(app.category));
+    const play = apps.filter((app) => PLAY.includes(app.category));
+    grid.appendChild(build(tools));
+    if (play.length) {
+      const label = document.createElement("div");
+      label.className = "section-label";
+      label.textContent = "播放";
+      const playGrid = document.createElement("div");
+      playGrid.className = "grid";
+      playGrid.appendChild(build(play));
+      grid.after(label, playGrid);
+    }
+  } catch (e) {
+    status.textContent = "無法載入應用目錄。";
+    status.className = "err";
+    console.error(e);
+  }
+
+  function build(list) {
     const frag = document.createDocumentFragment();
-    // 依 catalog 順序（含 category 分組），單一兩欄網格始終填滿
-    apps.forEach((app) => {
+    list.forEach((app) => {
       const wip = app.badge === "開發中";
       const a = document.createElement(wip ? "div" : "a");
       a.className = "app" + (app.badge ? " has-badge" : "") + (wip ? " wip" : "");
@@ -30,11 +49,7 @@
         "</div>";
       frag.appendChild(a);
     });
-    grid.appendChild(frag);
-  } catch (e) {
-    status.textContent = "無法載入應用目錄。";
-    status.className = "err";
-    console.error(e);
+    return frag;
   }
 
   function escapeHtml(s) {

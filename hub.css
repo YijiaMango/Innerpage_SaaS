@@ -44,6 +44,16 @@ html, body {
   grid-template-columns: repeat(auto-fill, minmax(max(6.5rem, calc((100% - 0.8rem) / 3)), 1fr));
   gap: 0.4rem;
 }
+.section-label {
+  width: 100%;
+  margin: 1.1rem 0 0.45rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
 .app {
   display: flex;
   flex-direction: column;
