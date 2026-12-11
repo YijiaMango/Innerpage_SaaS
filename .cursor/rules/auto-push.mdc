@@ -1,0 +1,17 @@
+---
+description: 改完就直接 commit + push，不要問使用者
+alwaysApply: true
+---
+
+# 改完直接 push，禁止詢問
+
+- 任何 git 追蹤檔案有修改（`hub.js`、`hub.css`、`index.html`、`catalog.json`、`redirects/**`、`scripts/**`、`*.bat`、`.cursor/**` 等），改完立刻 commit + push，不要問「要不要 push」。
+- 優先跑 `cmd /c "更新網址.bat sync < nul"`（會同步版本並 commit／push）；它沒涵蓋的檔案（例如 `更新網址.bat`、`.cursor/**`）用 `git add` + `git commit` + `git push origin main` 補上。
+- commit 身分：`git -c user.name="YijiaMango" -c user.email="yijiacccsss@gmail.com"`。
+- push 後用 `git status -sb` 確認與 `origin/main` 同步，回報 commit hash。
+- `APP/` 被 gitignore，不會進 repo；app 本體要使用者貼到 Gemini Canvas，回報時提醒即可。
+- 有明顯的配套修正（例如 cache-bust、同步檔）就直接做，不要列選項問使用者。
+
+# Hub cache-bust
+
+- `index.html` 引用 `hub.css`／`hub.js` 必須帶 `?v=YYMMDDHHmm`；改到這兩個檔時一併更新該參數為當下時間。

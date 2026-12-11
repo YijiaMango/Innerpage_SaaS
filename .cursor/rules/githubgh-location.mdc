@@ -1,0 +1,14 @@
+---
+description: GithubGH／GH Player 只能放在 APP/GithubGH
+globs: "**/GithubGH/**"
+alwaysApply: false
+---
+
+# GithubGH
+
+瀏覽器端 GH Player（Blazor WASM 微核心）。
+
+**本機只放** `APP/GithubGH/`（禁止放到 `WebPage/GithubGH` 外層）。
+獨立遠端：`https://github.com/YijiaMango/GithubGH`；在 `APP/GithubGH` 內 push。
+
+Pages：`https://yijiamango.github.io/GithubGH/`
