@@ -12,7 +12,7 @@ alwaysApply: false
 ## 體驗
 
 - 相機環繞同 Homepage：MediaPipe 人臉驅動球面軌道 + lerp（非 WASD／OrbitControls）
-- 數字鍵／底列 **1–9** 切換 `manifest.json` 槽位；**0** = 使用者上傳模型（⇪ 或拖放，GLB／GLTF／OBJ／FBX／STL／PLY／3MF／DAE，存 IndexedDB `3dexhibit`）
+- 數字鍵／底列 **1–9** 切換 `manifest.json` 槽位；**0 號位置 = 上傳鈕**（點擊直接開檔，上傳後即顯示並亮起；鍵盤 0 切回已上傳模型；也可拖放，GLB／GLTF／OBJ／FBX／STL／PLY／3MF／DAE，存 IndexedDB `3dexhibit`）
 - 「開啟體驗」授權 webcam 後才追蹤
 
 ## 庫結構
