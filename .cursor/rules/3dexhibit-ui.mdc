@@ -1,18 +1,18 @@
 ---
-description: 3DExhibit GLB 展廳 UI／庫規格
+description: 3DExhibit 3D 模型展示器 UI／庫規格
 globs: "**/3DExhibit*"
 alwaysApply: false
 ---
 
 # 3DExhibit
 
-GLB 模型展廳。**本機只放** `APP/3DExhibit/`（禁止放到 `WebPage/3DExhibit` 外層）。
+3D 模型展示器。**本機只放** `APP/3DExhibit/`（禁止放到 `WebPage/3DExhibit` 外層）。
 獨立遠端：`https://github.com/YijiaMango/3DExhibit`（Pages：`https://yijiamango.github.io/3DExhibit/`）；在 `APP/3DExhibit` 內 push。
 
 ## 體驗
 
 - 相機環繞同 Homepage：MediaPipe 人臉驅動球面軌道 + lerp（非 WASD／OrbitControls）
-- 數字鍵／底列 **1–9** 切換 `manifest.json` 槽位
+- 數字鍵／底列 **1–9** 切換 `manifest.json` 槽位；**0** = 使用者上傳模型（⇪ 或拖放，GLB／GLTF／OBJ／FBX／STL／PLY／3MF／DAE，存 IndexedDB `3dexhibit`）
 - 「開啟體驗」授權 webcam 後才追蹤
 
 ## 庫結構
@@ -23,4 +23,4 @@ GLB 模型展廳。**本機只放** `APP/3DExhibit/`（禁止放到 `WebPage/3DE
 
 ## Hub
 
-- id `3dexhibit`；category `造形`；redirect → Pages
+- id `3dexhibit`；category `播放`；redirect → Pages
