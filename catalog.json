@@ -35,7 +35,7 @@
         "id":  "3dexhibit",
         "title":  "3DExhibit",
         "description":  "3D 模型展示器",
-        "version":  "261212",
+        "version":  "261214",
         "path":  "redirects/3dexhibit/",
         "category":  "播放"
     },
