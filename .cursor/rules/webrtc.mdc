@@ -1,58 +1,38 @@
 ---
-description: WebRTC／SensorHub／GroundHub／TD 穩定基準（勿擅自擴表）
+description: WebRTC／SensorHub／GroundHub／TD 穩定基準
 globs: "**/WebRTC/**"
 alwaysApply: false
 ---
 
-# WebRTC — 穩定基準（2026-12-14）
+# WebRTC — 穩定基準
 
-## 主程式命名
+## TD 唯一三個 URL（禁止再加第四個 Hub／OSC 別名）
 
-| 本機源檔 | 角色 | 部署 |
-|----------|------|------|
-| `261214_SensorHub.html` | 手機：感測＋雙鏡＋RTC offer | Pages → `sensor.html` |
-| `261214_GroundHub.html` | 地端：RTC answer＋畫面＋轉 TD | Pages／TD → `ground.html` |
-| `td_mqtt_script.py` | 本機伺服：`:8000` HTTP + `:9988` WS → `sensor_num` | Script DAT |
+| 用途 | URL |
+|------|-----|
+| 純感測／OSC | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
+| 滿版前 | http://127.0.0.1:8000/front.html |
+| 滿版後 | http://127.0.0.1:8000/rear.html |
 
-不要用「信令.html／伺服.html」：MQTT 信令兩端都有；伺服＝TD Script。舊 `index.html` 影音頻道忽略。
+不要再寫 `127.0.0.1:8000/ground.html`、不要 `hub.html`／`osc` 當第三路。
 
-## 網址
+## 源檔
 
-| 項目 | 連結 |
-|------|------|
-| SensorHub | https://yijiamango.github.io/WebRTC/sensor.html?edge=512 |
-| GroundHub | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
-| TD Web Render | http://127.0.0.1:8000/ground.html?auto=1 |
+| 本機 | 角色 | 部署 |
+|------|------|------|
+| `261214_SensorHub.html` | 手機感測＋雙鏡＋MQTT frame | `sensor.html` |
+| `261214_GroundHub.html` | 地端感測轉 TD，**無鏡頭 UI** | Pages `ground.html` |
+| `front.html`／`rear.html`／`view.html` | TD 滿版鏡 | TD `:8000` |
+| `td_mqtt_script.py` | `:8000` + `:9988` → `sensor_num` | Script DAT |
 
 ## 管線
 
 ```
-SensorHub → MQTT wss://broker.emqx.io:8084/mqtt
-  ├─ telemetry  yijia/sensorhub/dev/{raid}
-  └─ WebRTC 信令 yijia/sensorhub/rtc/{raid}（phone offer ↔ ground answer + ICE）
-GroundHub → 雙鏡 <video> + WS → TD :9988
-TD Script（優先讀 261214_GroundHub.html）
+SensorHub → MQTT (telemetry + frame/rear|front)
+ground.html?auto=1 → WS :9988 → sensor_num
+front/rear.html → MQTT JPEG 滿版
 ```
 
-- 身份：`raid`（`deviceId` 相容）
-- Ground：忽略 retain；presence-only 不建卡；STALE/FRESH ~3s；`orientBest` → alpha/beta/gamma
-- 影像：一條 PC、tracks `rear`→`front`；STUN；狀態 pill `WANT→OFFER→ANSWER→CONNECTED`
-- 推 Pages：只覆寫 `sensor.html`／`ground.html`／`td_mqtt_script.py`／`README.md`，勿動 `index.html`
-- 禁止 bat；改 GroundHub 後 TD Restart；改 Script 貼回 → Restart
-
-## TD 輸出（僅此）
-
-- **唯一 Table**：`sensor_num`
-- **不要** `sensor_in`／`sensor_flat`
-- EMA `FILTER_ALPHA = 0.18`；通道＝`_NUM_PRIORITY` 固定
-- cook 只在主執行緒寫表
-
-## SensorHub UI
-
-- 雙鏡頭、點任意處啟動；OSC 中文三字；vib/torch 直式欄 1
-- `orientBest`；觸壓 force/radius；底欄 API/live 已拿掉
-
-## 改動原則
-
-- 擴通道／加表／改濾波要明確要求
-- 改完推 `YijiaMango/WebRTC`；SensorHub→`sensor.html`，GroundHub→`ground.html`
+- `raid`；Ground 忽略 retain；STALE/FRESH ~3s；`orientBest`
+- `sensor_num` 固定短別名；EMA 0.18；不要 `sensor_in`／`sensor_flat`
+- 推 Pages 勿動 `index.html`
