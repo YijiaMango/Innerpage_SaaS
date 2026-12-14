@@ -15,32 +15,19 @@ alwaysApply: false
 | SensorHub | https://yijiamango.github.io/WebRTC/sensor.html |
 | Ground Hub | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
 
-頻道：`321`–`370`
-
 ## 本機
 
 | 項目 | 路徑 |
 |------|------|
-| 影音 hub | `APP/WebRTC/index.html` |
 | SensorHub | `APP/WebRTC/261214_WebRTC.html` |
 | Ground Hub | `APP/WebRTC/ground.html` |
-| TD 橋接 | `APP/WebRTC/td-bridge.mjs`、`啟動TD橋接.bat` |
-| 遠端 | https://github.com/YijiaMango/WebRTC |
+| TD 收訊（建議） | `APP/WebRTC/td_mqtt_script.py` 貼進 Text DAT |
+| TD 橋接（備援） | `td-bridge.mjs` / `啟動TD橋接.bat` |
 
-## 架構
+## 感測 → TD
 
-影音：WebRTC + DataChannel；信令 WebSocket via Zrok `yijiamango{port}.share.zrok.io`
+優先：TD 內 `td_mqtt_script.py` 訂 MQTT → Table `sensor_in`（先 `pip install paho-mqtt`）。
 
-感測 → TD：
+備援：本機 bat 橋接 + WebSocket DAT Client `127.0.0.1:9988`。
 
-```
-sensor.html → MQTT
-td-bridge.mjs 聽 ws://127.0.0.1:9988（Server）並訂閱 MQTT
-TD WebSocket DAT = Client → 127.0.0.1:9988
-Web Render 可開 ground.html?auto=1 只做監看
-```
-
-- TD WebSocket DAT 不是 Server；勿指望 ground HTTPS 頁連進 DAT
-- 先跑 `啟動TD橋接.bat`
-- 推 Pages 只覆寫 `sensor.html`／`ground.html`，勿動 `index.html`
-- 畫面回傳走影音 WebRTC，不走 MQTT
+推 Pages 只覆寫 `sensor.html`／`ground.html`，勿動 `index.html`。
