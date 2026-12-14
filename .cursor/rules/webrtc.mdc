@@ -34,4 +34,4 @@ alwaysApply: false
 | `front.html`／`rear.html` | 預覽用 Pages |
 | `td_mqtt_script.py` | Script DAT → `sensor_num` + jpg |
 
-- `sensor_num` 固定短別名；EMA 0.18；不要 `sensor_in`／`sensor_flat`
+- `sensor_num` 固定短別名；**無 FILTER**（原始值）；不要 `sensor_in`／`sensor_flat`
