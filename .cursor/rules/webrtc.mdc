@@ -6,15 +6,16 @@ alwaysApply: false
 
 # WebRTC — 穩定基準
 
-## TD 唯一三個 URL（禁止再加第四個 Hub／OSC 別名）
+## 唯一網址表（四個，缺一不可）
 
 | 用途 | URL |
 |------|-----|
-| 純感測／OSC | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
+| 手機 SensorHub | https://yijiamango.github.io/WebRTC/sensor.html?edge=512 |
+| 純感測／OSC Hub | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
 | 滿版前 | http://127.0.0.1:8000/front.html |
 | 滿版後 | http://127.0.0.1:8000/rear.html |
 
-不要再寫 `127.0.0.1:8000/ground.html`、不要 `hub.html`／`osc` 當第三路。
+不要再寫 `127.0.0.1:8000/ground.html`、不要另開 `hub.html`／OSC 別名頁。
 
 ## 源檔
 
