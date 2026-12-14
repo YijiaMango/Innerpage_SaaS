@@ -1,0 +1,41 @@
+---
+description: WebRTC／SensorHub／Ground 架構與網址
+globs: "**/WebRTC/**"
+alwaysApply: false
+---
+
+# WebRTC
+
+## 影音頻道
+
+- 本機：`APP/WebRTC/`（`index.html`）
+- 遠端：`https://github.com/YijiaMango/WebRTC`
+- 入口：`https://yijiamango.github.io/WebRTC/`
+- 頻道：`https://yijiamango.github.io/WebRTC/321`（321–370）
+- 傳輸：WebRTC 影音 + DataChannel；信令 WebSocket via Zrok `yijiamango{port}.share.zrok.io`
+- 禁止改動影音 hub／頻道頁來遷就 SensorHub
+
+## SensorHub
+
+- 本機：`APP/WebRTC/261214_WebRTC.html`
+- Pages：`https://yijiamango.github.io/WebRTC/sensor.html`
+- 推送時只覆寫遠端 `sensor.html`，勿動 `index.html`
+
+## Ground Hub
+
+- 本機：`APP/WebRTC/ground.html`
+- Pages：`https://yijiamango.github.io/WebRTC/ground.html`
+- 推送時只覆寫遠端 `ground.html`
+
+## 感測上報
+
+```
+手機 sensor.html → MQTT wss://broker.emqx.io:8084/mqtt
+  → yijia/sensorhub/dev/{deviceId}
+  → yijia/sensorhub/presence/{deviceId}
+→ ground.html → ws://127.0.0.1:9988
+```
+
+- 身份：`deviceId`（localStorage `yijia.sensor.deviceId`）
+- 無房間碼
+- 畫面回傳另走影音 WebRTC，不走 MQTT
