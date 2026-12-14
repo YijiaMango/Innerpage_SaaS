@@ -11,9 +11,12 @@ alwaysApply: false
 | 用途 | URL |
 |------|-----|
 | 手機 SensorHub | https://yijiamango.github.io/WebRTC/sensor.html?edge=512 |
+| 電腦 Desk（Webcam／Screen） | https://yijiamango.github.io/WebRTC/desk.html |
 | 純感測／OSC Hub | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
-| 滿版前（瀏覽器預覽） | https://yijiamango.github.io/WebRTC/front.html |
-| 滿版後（瀏覽器預覽） | https://yijiamango.github.io/WebRTC/rear.html |
+| 滿版前／後 | …/front.html · …/rear.html |
+| 滿版 webcam／screen | …/webcam.html · …/screen.html |
+
+TD jpg：`sensor_front|rear|webcam|screen.jpg`（Movie File In；勿多開 Web Render）
 
 ## TD 效能（硬規則）
 
