@@ -22,14 +22,17 @@ alwaysApply: false
 
 ```
 sensor.html → MQTT wss://broker.emqx.io:8084/mqtt
-ground.html?auto=1 → WS → TD :9988
-TD Script = td_mqtt_script.py（WS :9988 + HTTP :8000）
+  ├─ telemetry  yijia/sensorhub/dev/{raid}
+  └─ WebRTC 信令 yijia/sensorhub/rtc/{raid}（phone offer ↔ ground answer + ICE）
+ground.html?auto=1 → 雙鏡 <video> + WS → TD :9988
+TD Script = td_mqtt_script.py（WS :9988 + HTTP :8000；本機優先 ground.html）
 ```
 
 - 身份：`raid`（localStorage；`deviceId` 相容）
 - Ground：忽略 `packet.retain`；presence-only 不建卡；STALE/FRESH 約 3s；`orientBest` → alpha/beta/gamma
+- 影像：一條 PC、tracks 順序 `rear`→`front`；STUN only（同網／可直連）；舊 index 影音頻道無關，勿混用
 - 推 Pages：只覆寫 `sensor.html`／`ground.html`／`td_mqtt_script.py`／`README.md`，勿動 `index.html`
-- 禁止依賴 bat；TD 內 Pulse Restart
+- 禁止依賴 bat；TD 內 Pulse Restart；改 ground 後 Restart 才能讓 :8000 吃到新檔
 
 ## TD 輸出（僅此）
 
