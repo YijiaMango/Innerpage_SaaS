@@ -6,27 +6,17 @@ alwaysApply: false
 
 # WebRTC — 穩定基準
 
-## 唯一網址表
-
 | 用途 | URL |
 |------|-----|
 | 手機 SensorHub | https://yijiamango.github.io/WebRTC/sensor.html?edge=512 |
-| 電腦 Desk（Webcam／Screen） | https://yijiamango.github.io/WebRTC/desk.html |
+| 電腦 Desk（Webcam／螢幕分享） | https://yijiamango.github.io/WebRTC/desk.html |
 | 純感測／OSC Hub | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
-| 滿版前／後 | …/front.html · …/rear.html |
-| 滿版 webcam／screen | …/webcam.html · …/screen.html |
+| 滿版前（手機） | https://yijiamango.github.io/WebRTC/front.html |
+| 滿版後（手機） | https://yijiamango.github.io/WebRTC/rear.html |
+| 滿版 Webcam（電腦） | https://yijiamango.github.io/WebRTC/webcam.html |
+| 滿版 Screen（電腦） | https://yijiamango.github.io/WebRTC/screen.html |
 
-TD jpg：`sensor_front|rear|webcam|screen.jpg`（Movie File In；勿多開 Web Render）
-
-## TD 效能（硬規則）
-
-**禁止**用 3 顆 Web Render 同時跑 Hub＋前後鏡（CEF 會把 cook 拖到 ~25fps）。
-
-正確：
-
-1. Chrome 開 `ground.html?auto=1`（轉感測＋幀到 `:9988`）
-2. `Movie File In` ← `sensor_front.jpg`／`sensor_rear.jpg`（Script 寫入 project 資料夾）
-3. 前後鏡 **不要** Web Render
+TD：`Movie File In` ← `sensor_front.jpg` · `sensor_rear.jpg` · `sensor_webcam.jpg` · `sensor_screen.jpg`（禁止多開 Web Render）
 
 ## 源檔
 
@@ -34,7 +24,8 @@ TD jpg：`sensor_front|rear|webcam|screen.jpg`（Movie File In；勿多開 Web R
 |------|------|
 | `261214_SensorHub.html` | `sensor.html` |
 | `261214_GroundHub.html` | `ground.html` |
-| `front.html`／`rear.html` | 預覽用 Pages |
+| `desk.html` | `desk.html` |
+| `front.html`／`rear.html`／`webcam.html`／`screen.html` | 同名 |
 | `td_mqtt_script.py` | Script DAT → `sensor_num` + jpg |
 
-- `sensor_num` 固定短別名；**無 FILTER**（原始值）；不要 `sensor_in`／`sensor_flat`
+- `sensor_num` 固定短別名；**無 FILTER**；不要 `sensor_in`／`sensor_flat`
