@@ -8,15 +8,19 @@ alwaysApply: false
 
 | 用途 | URL |
 |------|-----|
-| 手機 SensorHub | https://yijiamango.github.io/WebRTC/sensor.html?edge=512 |
-| 電腦 Desk（Webcam／螢幕分享） | https://yijiamango.github.io/WebRTC/desk.html |
-| 純感測／OSC Hub | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
-| 滿版前（手機） | https://yijiamango.github.io/WebRTC/front.html |
-| 滿版後（手機） | https://yijiamango.github.io/WebRTC/rear.html |
-| 滿版 Webcam（電腦） | https://yijiamango.github.io/WebRTC/webcam.html |
-| 滿版 Screen（電腦） | https://yijiamango.github.io/WebRTC/screen.html |
+| 手機感測與相機 | https://yijiamango.github.io/WebRTC/sensor.html?edge=512 |
+| 電腦 Webcam 與螢幕分享 | https://yijiamango.github.io/WebRTC/desk.html |
+| Ground 轉發與 OSC | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
+| 滿版前鏡頭 | https://yijiamango.github.io/WebRTC/front.html |
+| 滿版後鏡頭 | https://yijiamango.github.io/WebRTC/rear.html |
+| 滿版 Webcam | https://yijiamango.github.io/WebRTC/webcam.html |
+| 滿版螢幕 | https://yijiamango.github.io/WebRTC/screen.html |
 
-TD：`Movie File In` ← `sensor_front.jpg` · `sensor_rear.jpg` · `sensor_webcam.jpg` · `sensor_screen.jpg`（禁止多開 Web Render）
+## TD
+
+- Movie File In：`sensor_front.jpg`、`sensor_rear.jpg`、`sensor_webcam.jpg`、`sensor_screen.jpg`
+- 禁止多顆 Web Render 播影像
+- `sensor_num` 固定短別名；無 FILTER；不要 `sensor_in`／`sensor_flat`
 
 ## 源檔
 
@@ -26,6 +30,4 @@ TD：`Movie File In` ← `sensor_front.jpg` · `sensor_rear.jpg` · `sensor_webc
 | `261214_GroundHub.html` | `ground.html` |
 | `desk.html` | `desk.html` |
 | `front.html`／`rear.html`／`webcam.html`／`screen.html` | 同名 |
-| `td_mqtt_script.py` | Script DAT → `sensor_num` + jpg |
-
-- `sensor_num` 固定短別名；**無 FILTER**；不要 `sensor_in`／`sensor_flat`
+| `td_mqtt_script.py` | Script DAT |
