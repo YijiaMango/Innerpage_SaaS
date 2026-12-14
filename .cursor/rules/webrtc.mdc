@@ -31,3 +31,8 @@ alwaysApply: false
 備援：本機 bat 橋接 + WebSocket DAT Client `127.0.0.1:9988`。
 
 推 Pages 只覆寫 `sensor.html`／`ground.html`，勿動 `index.html`。
+
+## 自動裝置比例
+
+- SensorHub 預設「自動比例」：相機 ideal 跟螢幕方向長寬比；預覽 `contain` + `--cam-ar`
+- MQTT／Ground 看板／TD `sensor_in` 欄位：`aspect`／`orient`／`screenW`／`screenH`／`camW`／`camH`／`ratio`
