@@ -1,10 +1,12 @@
 ---
-description: WebRTC／SensorHub／Ground 架構與網址
+description: WebRTC／SensorHub／Ground／TD 穩定基準（勿擅自擴表）
 globs: "**/WebRTC/**"
 alwaysApply: false
 ---
 
-# WebRTC
+# WebRTC — 穩定基準（2026-12-14，使用者確認良好）
+
+變更前先對齊此狀態；不要無故加回 `sensor_in`／`sensor_flat`、不要把整包 JSON 葉節點塞進 CHOP。
 
 ## 網址
 
@@ -14,11 +16,41 @@ alwaysApply: false
 | SensorHub | https://yijiamango.github.io/WebRTC/sensor.html?edge=512 |
 | Ground | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
 
-## TD 純節點
+本機：`APP/WebRTC/`（gitignore，推 GitHub Pages 用 `YijiaMango/WebRTC`；app HTML 另貼 Gemini Canvas）。
 
-1. `td_mqtt_script.py` → Script DAT callbacks（開 `9988` WS + `8000` HTTP）
-2. Web Render：`http://127.0.0.1:8000/ground.html?auto=1`
-3. Table：`sensor_in`
-4. 禁止依賴 bat
+## 管線
 
-推 Pages 只覆寫 `sensor.html`／`ground.html`，勿動 `index.html`。
+```
+sensor.html → MQTT wss://broker.emqx.io:8084/mqtt
+ground.html?auto=1 → WS → TD :9988
+TD Script = td_mqtt_script.py（WS :9988 + HTTP :8000）
+```
+
+- 身份：`raid`（localStorage；`deviceId` 相容）
+- Ground：忽略 `packet.retain`；presence-only 不建卡；STALE/FRESH 約 3s；`orientBest` → alpha/beta/gamma
+- 推 Pages：只覆寫 `sensor.html`／`ground.html`／`td_mqtt_script.py`／`README.md`，勿動 `index.html`
+- 禁止依賴 bat；TD 內 Pulse Restart
+
+## TD 輸出（僅此）
+
+- **唯一 Table**：`sensor_num`（name／value → DAT to CHOP，Channel per Row）
+- **不要**再建／寫入 `sensor_in`、`sensor_flat`
+- 完整包：`scriptOp.fetch('latest')`／`fetch('flat')`／`fetch('primary')`
+- 通道數固定＝`_NUM_PRIORITY` 短別名；缺值 hold 上次／0；不自動長大
+- EMA：`FILTER_ALPHA = 0.18`；角度 wrap360；`_NO_FILTER` 內欄不過濾
+- cook 只在主執行緒寫表（避免 THREAD CONFLICT）
+
+固定通道大致：`micPct micRms` → `alpha beta gamma ax ay az gx gy gz` → `absAlpha absBeta absGamma compass` → `lat lon gpsAcc alt gpsSpeed gpsHeading` → `ptrX ptrY ptrP` → `temp batt charging torch` → screen/cam → `cameraRear cameraFront` → `liveCam liveMic liveMotion liveGps liveLink liveArmed` → `ts`
+
+## SensorHub UI（穩定點）
+
+- 雙鏡頭、點任意處啟動；OSC 中文三字標題、均高、跨下列
+- 工具（vib／torch）直式在 CAM 欄 1；麥克在 OSC 第一
+- 取向：`orientBest`（羅盤／絕對／相對擇穩，抗漂）；UI 只顯示一組
+- 觸壓：force／radius + rAF；底欄 API／live 旗標已拿掉（caps 在 DEV）
+- DEV：硬體／API 能力中文標籤
+
+## 改動原則
+
+- 使用者說「目前很好」＝此基準；擴通道／加表／改濾波要先問或明確被要求
+- 改 `td_mqtt_script.py` 後推 `YijiaMango/WebRTC`，並提醒貼回 Script DAT → Restart
