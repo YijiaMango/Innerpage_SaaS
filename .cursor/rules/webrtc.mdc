@@ -6,34 +6,33 @@ alwaysApply: false
 
 # WebRTC — 穩定基準
 
-## 唯一網址表（四個，缺一不可）
+## 唯一網址表（四個，全部 GitHub Pages）
 
 | 用途 | URL |
 |------|-----|
 | 手機 SensorHub | https://yijiamango.github.io/WebRTC/sensor.html?edge=512 |
 | 純感測／OSC Hub | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
-| 滿版前 | http://127.0.0.1:8000/front.html |
-| 滿版後 | http://127.0.0.1:8000/rear.html |
+| 滿版前 | https://yijiamango.github.io/WebRTC/front.html |
+| 滿版後 | https://yijiamango.github.io/WebRTC/rear.html |
 
-不要再寫 `127.0.0.1:8000/ground.html`、不要另開 `hub.html`／OSC 別名頁。
+禁止再寫 `127.0.0.1:8000/...` 當正式網址；TD Web Render 貼 Pages URL。本機 Script 只負責 `:9988` 感測（`:8000` 可有可無）。
 
 ## 源檔
 
-| 本機 | 角色 | 部署 |
-|------|------|------|
-| `261214_SensorHub.html` | 手機感測＋雙鏡＋MQTT frame | `sensor.html` |
-| `261214_GroundHub.html` | 地端感測轉 TD，**無鏡頭 UI** | Pages `ground.html` |
-| `front.html`／`rear.html`／`view.html` | TD 滿版鏡 | TD `:8000` |
-| `td_mqtt_script.py` | `:8000` + `:9988` → `sensor_num` | Script DAT |
+| 本機 | 部署 |
+|------|------|
+| `261214_SensorHub.html` | `sensor.html` |
+| `261214_GroundHub.html` | `ground.html`（無鏡頭 UI） |
+| `front.html`／`rear.html` | 同名 |
+| `td_mqtt_script.py` | Script DAT |
 
 ## 管線
 
 ```
-SensorHub → MQTT (telemetry + frame/rear|front)
+SensorHub → MQTT (telemetry + frame)
 ground.html?auto=1 → WS :9988 → sensor_num
 front/rear.html → MQTT JPEG 滿版
 ```
 
-- `raid`；Ground 忽略 retain；STALE/FRESH ~3s；`orientBest`
-- `sensor_num` 固定短別名；EMA 0.18；不要 `sensor_in`／`sensor_flat`
+- `raid`；`sensor_num` 固定短別名；EMA 0.18
 - 推 Pages 勿動 `index.html`
