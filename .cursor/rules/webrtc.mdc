@@ -6,33 +6,32 @@ alwaysApply: false
 
 # WebRTC — 穩定基準
 
-## 唯一網址表（四個，全部 GitHub Pages）
+## 唯一網址表
 
 | 用途 | URL |
 |------|-----|
 | 手機 SensorHub | https://yijiamango.github.io/WebRTC/sensor.html?edge=512 |
 | 純感測／OSC Hub | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
-| 滿版前 | https://yijiamango.github.io/WebRTC/front.html |
-| 滿版後 | https://yijiamango.github.io/WebRTC/rear.html |
+| 滿版前（瀏覽器預覽） | https://yijiamango.github.io/WebRTC/front.html |
+| 滿版後（瀏覽器預覽） | https://yijiamango.github.io/WebRTC/rear.html |
 
-禁止再寫 `127.0.0.1:8000/...` 當正式網址；TD Web Render 貼 Pages URL。本機 Script 只負責 `:9988` 感測（`:8000` 可有可無）。
+## TD 效能（硬規則）
+
+**禁止**用 3 顆 Web Render 同時跑 Hub＋前後鏡（CEF 會把 cook 拖到 ~25fps）。
+
+正確：
+
+1. Chrome 開 `ground.html?auto=1`（轉感測＋幀到 `:9988`）
+2. `Movie File In` ← `sensor_front.jpg`／`sensor_rear.jpg`（Script 寫入 project 資料夾）
+3. 前後鏡 **不要** Web Render
 
 ## 源檔
 
 | 本機 | 部署 |
 |------|------|
 | `261214_SensorHub.html` | `sensor.html` |
-| `261214_GroundHub.html` | `ground.html`（無鏡頭 UI） |
-| `front.html`／`rear.html` | 同名 |
-| `td_mqtt_script.py` | Script DAT |
+| `261214_GroundHub.html` | `ground.html` |
+| `front.html`／`rear.html` | 預覽用 Pages |
+| `td_mqtt_script.py` | Script DAT → `sensor_num` + jpg |
 
-## 管線
-
-```
-SensorHub → MQTT (telemetry + frame)
-ground.html?auto=1 → WS :9988 → sensor_num
-front/rear.html → MQTT JPEG 滿版
-```
-
-- `raid`；`sensor_num` 固定短別名；EMA 0.18
-- 推 Pages 勿動 `index.html`
+- `sensor_num` 固定短別名；EMA 0.18；不要 `sensor_in`／`sensor_flat`
