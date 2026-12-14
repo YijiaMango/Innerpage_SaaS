@@ -11,28 +11,14 @@ alwaysApply: false
 | 項目 | 連結 |
 |------|------|
 | 影音入口 | https://yijiamango.github.io/WebRTC/ |
-| 影音頻道 | https://yijiamango.github.io/WebRTC/321 |
 | SensorHub | https://yijiamango.github.io/WebRTC/sensor.html |
-| Ground Hub | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
+| Ground | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
 
-## 本機
+## TD 純節點
 
-| 項目 | 路徑 |
-|------|------|
-| SensorHub | `APP/WebRTC/261214_WebRTC.html` |
-| Ground Hub | `APP/WebRTC/ground.html` |
-| TD 收訊（建議） | `APP/WebRTC/td_mqtt_script.py` 貼進 Text DAT |
-| TD 橋接（備援） | `td-bridge.mjs` / `啟動TD橋接.bat` |
-
-## 感測 → TD
-
-優先：TD 內 `td_mqtt_script.py` 訂 MQTT → Table `sensor_in`（先 `pip install paho-mqtt`）。
-
-備援：本機 bat 橋接 + WebSocket DAT Client `127.0.0.1:9988`。
+1. `td_mqtt_script.py` → Script DAT callbacks（開 `9988` WS + `8000` HTTP）
+2. Web Render：`http://127.0.0.1:8000/ground.html?auto=1`
+3. Table：`sensor_in`
+4. 禁止依賴 bat
 
 推 Pages 只覆寫 `sensor.html`／`ground.html`，勿動 `index.html`。
-
-## 自動裝置比例
-
-- SensorHub 預設「自動比例」：相機 ideal 跟螢幕方向長寬比；預覽 `contain` + `--cam-ar`
-- MQTT／Ground 看板／TD `sensor_in` 欄位：`aspect`／`orient`／`screenW`／`screenH`／`camW`／`camH`／`ratio`
