@@ -11,7 +11,7 @@ alwaysApply: false
 | 項目 | 連結 |
 |------|------|
 | 影音入口 | https://yijiamango.github.io/WebRTC/ |
-| SensorHub | https://yijiamango.github.io/WebRTC/sensor.html |
+| SensorHub | https://yijiamango.github.io/WebRTC/sensor.html?edge=512 |
 | Ground | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
 
 ## TD 純節點
