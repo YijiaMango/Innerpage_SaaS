@@ -8,17 +8,18 @@ alwaysApply: false
 
 | 用途 | URL |
 |------|-----|
-| 手機感測與相機 | https://yijiamango.github.io/WebRTC/sensor.html?edge=512 |
-| 電腦螢幕與相機 | https://yijiamango.github.io/WebRTC/desk.html?edge=512 |
+| 感測與相機 | https://yijiamango.github.io/WebRTC/sensor.html?edge=512 |
 | Ground 轉發與 OSC | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
 | 滿版前鏡頭 | https://yijiamango.github.io/WebRTC/front.html |
 | 滿版後鏡頭 | https://yijiamango.github.io/WebRTC/rear.html |
 | 滿版 Webcam | https://yijiamango.github.io/WebRTC/webcam.html |
 | 滿版螢幕 | https://yijiamango.github.io/WebRTC/screen.html |
 
+`desk.html` → 轉 `sensor.html`（同一套；電腦點一下開相機＋螢幕，滑鼠＝觸控 ptr）
+
 ## 內部
 
 - Movie File In：`sensor_front.jpg`、`sensor_rear.jpg`、`sensor_webcam.jpg`、`sensor_screen.jpg`
 - 禁止多顆 Web Render 播影像
 - `sensor_num` 固定短別名；無 FILTER；不要 `sensor_in`／`sensor_flat`
-- 源檔：`261214_SensorHub.html`→`sensor.html`，`261214_GroundHub.html`→`ground.html`，`desk.html`／滿版頁同名，`td_mqtt_script.py`→Script DAT
+- 源檔：`261214_SensorHub.html`→`sensor.html`，`261214_GroundHub.html`→`ground.html`
