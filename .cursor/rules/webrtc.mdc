@@ -13,7 +13,7 @@ alwaysApply: false
 | 影音入口 | https://yijiamango.github.io/WebRTC/ |
 | 影音頻道 | https://yijiamango.github.io/WebRTC/321 |
 | SensorHub | https://yijiamango.github.io/WebRTC/sensor.html |
-| Ground Hub | https://yijiamango.github.io/WebRTC/ground.html |
+| Ground Hub | https://yijiamango.github.io/WebRTC/ground.html?auto=1 |
 
 頻道：`321`–`370`
 
@@ -24,21 +24,23 @@ alwaysApply: false
 | 影音 hub | `APP/WebRTC/index.html` |
 | SensorHub | `APP/WebRTC/261214_WebRTC.html` |
 | Ground Hub | `APP/WebRTC/ground.html` |
+| TD 橋接 | `APP/WebRTC/td-bridge.mjs`、`啟動TD橋接.bat` |
 | 遠端 | https://github.com/YijiaMango/WebRTC |
 
 ## 架構
 
 影音：WebRTC + DataChannel；信令 WebSocket via Zrok `yijiamango{port}.share.zrok.io`
 
-感測：
+感測 → TD：
 
 ```
-sensor.html → MQTT wss://broker.emqx.io:8084/mqtt
-  yijia/sensorhub/dev/{deviceId}
-  yijia/sensorhub/presence/{deviceId}
-→ ground.html → ws://127.0.0.1:9988
+sensor.html → MQTT
+td-bridge.mjs 聽 ws://127.0.0.1:9988（Server）並訂閱 MQTT
+TD WebSocket DAT = Client → 127.0.0.1:9988
+Web Render 可開 ground.html?auto=1 只做監看
 ```
 
-- 身份：`deviceId`（localStorage `yijia.sensor.deviceId`）
+- TD WebSocket DAT 不是 Server；勿指望 ground HTTPS 頁連進 DAT
+- 先跑 `啟動TD橋接.bat`
 - 推 Pages 只覆寫 `sensor.html`／`ground.html`，勿動 `index.html`
 - 畫面回傳走影音 WebRTC，不走 MQTT
