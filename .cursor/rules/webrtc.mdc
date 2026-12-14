@@ -16,6 +16,8 @@ alwaysApply: false
 
 `desk.html` → 轉 `sensor.html`。電腦 Webcam＝後置 `rear`；螢幕＝`screen`。
 
+影像低延遲：`sensor.html?td=ws://<TD區網IP>:9988`（LAN 直送 FJPG；感測仍 MQTT）
+
 ## 內部
 
 - Movie File In：`sensor_front.jpg`、`sensor_rear.jpg`、`sensor_screen.jpg`
