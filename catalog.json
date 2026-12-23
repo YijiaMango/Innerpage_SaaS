@@ -64,5 +64,12 @@
         "path":  "redirects/chatroom/",
         "category":  "沙盒",
         "badge":  "開發中"
+    },
+    {
+        "id":  "imgopt",
+        "title":  "IMGopt",
+        "description":  "活動攝影基準最佳化",
+        "version":  "261224",
+        "path":  "redirects/imgopt/"
     }
 ]

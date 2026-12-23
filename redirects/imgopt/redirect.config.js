@@ -1,0 +1,5 @@
+window.INNERPAGE_REDIRECT = {
+  TARGET_URL: "",
+  PRESERVE_QUERY_AND_HASH: true,
+  DELAY_MS: 400
+};
